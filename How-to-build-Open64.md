@@ -139,6 +139,8 @@ By default, you can run the following configuration.
 mkdir build && cd build
 
 <path-to-open64-dir>/open64/configure --prefix=<path-install-open64> --host=x86_64-linux-gnu --target=x86_64-linux-gnu --disable-fortran --with-build-product=OPEN64 --with-build-optimize=DEBUG --disable-multilib
+
+make -j $(nproc)
 ```
 
 ## Some tips on Ubuntu machines
