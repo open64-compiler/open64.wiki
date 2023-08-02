@@ -13,7 +13,7 @@ at:
 
 Extract the source code:
 
-```
+```bash
 unzip master.zip
 ```
 
@@ -21,7 +21,7 @@ unzip master.zip
 You can also obtain the latest version of our source code from the sub-version repository.
 To get the latest version issue the following command:
 
-```
+```bash
 git clone https:github.com/open64-compiler/open64.git open64
 ```
 
@@ -50,8 +50,9 @@ Makefile.
 * GCC (GNU Compiler Collection)  
 In order to compile the Open64 source code, you need GCC 5.x - 11.x.
 
-* Several standard packages  
-```
+* Several standard packages
+
+```bash
 sudo apt install build-essential bison flex python3 python3-pip openjdk-8-jre openjdk-8-jdk gradle
 ``` 
 
@@ -59,7 +60,7 @@ sudo apt install build-essential bison flex python3 python3-pip openjdk-8-jre op
 To compile the Clang front-end and RISC-V back-end for Open64, you have two options. You can either install LLVM(11.x to 16.x) and Clang, or you can build them from the source code. The recommended LLVM version is LLVM-14.x 
 
   - Install the pre-build package
-  ```
+  ```bash
   sudo apt install llvm-dev libclang-dev
   ```
 
@@ -82,7 +83,7 @@ llvm-config --version
 ``` 
 
 * Setup the path to Java8.  
-```
+```bash
 export JAVA_HOME="/usr/lib/jvm/java-8-openjdk-amd64/"
 ```
 
