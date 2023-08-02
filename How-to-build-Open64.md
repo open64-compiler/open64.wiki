@@ -1,5 +1,4 @@
-Obtaining the Source Code
--------------------------
+# Obtaining the Source Code
 
 To compile Open64 you need to obtain the source code first.
 
@@ -10,7 +9,7 @@ You can download the source code from github.com. You can download
 different versions from github.com. The master zip file is available
 at:
 
-> https://github.com/open64-compiler/open64/archive/master.zip
+> https:github.com/open64-compiler/open64/archive/master.zip
 
 Extract the source code:
 
@@ -23,14 +22,13 @@ You can also obtain the latest version of our source code from the sub-version r
 To get the latest version issue the following command:
 
 ```
-git clone https://github.com/open64-compiler/open64.git open64
+git clone https:github.com/open64-compiler/open64.git open64
 ```
 
 This will copy the latest code to the directory open64.
 You can also surf through the git repository online on github.com.
 
-Prerequisites
--------------
+# Prerequisites
 
 In order to compile Open64 successfully, you should meet the following
 requirements:
@@ -66,13 +64,12 @@ To compile the Clang front-end and RISC-V back-end for Open64, you have two opti
   ```
 
   - Build LLVM/CLANG from the source code
-  Follow the [guide](https://llvm.org/docs/GettingStarted.html#getting-the-source-code-and-building-llvm) here.
+  Follow the [guide](https:llvm.org/docs/GettingStarted.html#getting-the-source-code-and-building-llvm) here.
 
-Setup the ENV variables
------------------------
+# Setup the ENV variables
 
-1. Setup the path to LLVM/Clang
-Open64 uses `llvm-config` to obtain the path of LLVM libs. Therefore, you need to make sure `llvm-config` is contained in the `$PATH`. `$CLANG_HOME` specifies the path to Clang libs. Usually, `libclang` is located in the same path of LLVM(like `/usr/lib/llvm-14`).  
+* Setup the path to LLVM/Clang  
+Open64 uses `llvm-config` to obtain the path of the LLVM library. Therefore, you need to make sure `llvm-config` is contained in the `$PATH`. `$CLANG_HOME` specifies the path to the clang library. Usually, `libclang` is located in the same path of LLVM(for example: `/usr/lib/llvm-14`).  
 
 ```bash
 # set $CLANG_HOME to be the path to the LLVM library
@@ -84,8 +81,97 @@ export PATH=$CLANG_HOME/bin/:$PATH
 llvm-config --version
 ``` 
 
-2. Setup the path to Java8.  
+* Setup the path to Java8.  
 ```
 export JAVA_HOME="/usr/lib/jvm/java-8-openjdk-amd64/"
 ```
 
+# Compiling
+
+The open64 build process has been changed to use the autoconf tool that
+many other open-source products use.  In the old build process, it was
+necessary to set variables on the make command to control the build;
+MACHINE_TYPE, BUILD_OPTIMIZE, and TOOLROOT arguments were passed to the
+make a command to control what type of open64 compiler to build.
+
+To build open64 with CLANG front end, please check and follow the instructions
+available in osprey/clang2whirl/README.md.
+
+In the new build process, these arguments are passed to the configure
+script (using a different syntax) and then the 'make all' and 'make
+install' commands are run without any arguments.
+
+Here is a mapping for some of the old make options to configure options:
+
+
+| Makefile setting     | configure option                   |
+| ----------------     | ----------------                   |
+| MACHINE_TYPE=i386    | --target=i386-unknown-linux-gnu(1) |
+| MACHINE_TYPE=ia64    | --target=ia64-unknown-linux-gnu    |
+| BUILD_OPTIMIZE=DEBUG | --with-build-optimize=DEBUG        |
+| BUILD_COMPILER=GNU   | --with-build-compiler=GNU          |
+| TOOLROOT=/opt/open64 | --prefix=/opt/open64               |
+
+
+> (1) If you are building on an 386/x86_64 system, the target will
+default to building a 32 bit compiler with 32 and 64 bit libraries
+and you do not have to use this option
+
+Other differences between the old and new build are that 'make' or 'make
+all' now builds both the compiler and the libraries.  It is no longer
+neccessary to run 'make all' to build the compiler and then 'make lib'
+to build the libraries.
+
+Additionally, the libraries that need to be compiled with the open64
+compiler will be built using the compiler that was just created during
+the make process.  A seperate open64 compiler is not needed to build
+these libraries.
+
+## Building the compiler on x86_64
+ 
+By default, on x86_64 machines, the compiler will be built in 32 bit
+mode and libraries will be built in 32 and 64 bit modes to support
+compilation in either mode.  You can build 64 bit executables by 
+specifying "--build=x86_64-unknown-linux-gnu" on the configure command.
+By default, you can run the following configuration.
+
+```bash
+mkdir build && cd build
+
+<path-to-open64-dir>/open64/configure --prefix=<path-install-open64> --host=x86_64-linux-gnu --target=x86_64-linux-gnu --disable-fortran --with-build-product=OPEN64 --with-build-optimize=DEBUG --disable-multilib
+```
+
+## Some tips on Ubuntu machines
+
+If you are building the compiler on Ubuntu machine, you need to install the
+following tools first:
+
+```
+awk, csh, bash, gmake, flex and bison,
+```
+
+On some Ubuntu distributions, you need to change the symbol link '/bin/sh'
+to '/bin/bash' to make the scripts work.
+If you met the following error:
+```
+  ##./table INTERNAL ERROR: Unexpected line: Abort
+  ##sh: line 1: 27052 Segmentation fault      ./table <OPTIONS.P
+```
+You need to make sure the awk is linked to `mawk` on your Ubuntu machine
+
+## libraries
+
+Libraries used to be built seperately from the compiler, but now the
+libraries as well as the compiler are built as part of the default
+make target.  The libraries are built using the newly built compiler
+
+# Installation
+
+Once you have done "make all" to make the compiler, "make install" will
+copy it to the location specified by the --prefix argument to configure.
+If --prefix was not used the default install location is in /usr/local.
+
+
+Congratulations. You have succsessfully installed Open64. Have fun.
+
+Your Open64 Team
