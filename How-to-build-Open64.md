@@ -9,12 +9,12 @@ You can download the source code from github.com. You can download
 different versions from github.com. The master zip file is available
 at:
 
-> [https:github.com/open64-compiler/open64/archive/master.zip](https:github.com/open64-compiler/open64/archive/master.zip)
+> [https://github.com/open64-compiler/open64/archive/refs/heads/develop.zip](https://github.com/open64-compiler/open64/archive/refs/heads/develop.zip)
 
 Extract the source code:
 
 ```bash
-unzip master.zip
+unzip develop.zip
 ```
 
 * Obtain the Source Code from our Subversion Repository  
@@ -22,7 +22,9 @@ You can also obtain the latest version of our source code from the sub-version r
 To get the latest version issue the following command:
 
 ```bash
-git clone https:github.com/open64-compiler/open64.git open64
+git clone https://github.com/open64-compiler/open64.git open64
+cd open64
+git checkout develop
 ```
 
 This will copy the latest code to the directory open64.
