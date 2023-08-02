@@ -163,17 +163,17 @@ You need to make sure the awk is linked to `mawk` on your Ubuntu machine
 
 ## libraries
 
-Libraries used to be built seperately from the compiler, but now the
+Libraries used to be built separately from the compiler, but now the
 libraries as well as the compiler are built as part of the default
 make target.  The libraries are built using the newly built compiler
 
 # Installation
 
-Once you have done "make all" to make the compiler, "make install" will
-copy it to the location specified by the --prefix argument to configure.
-If --prefix was not used the default install location is in /usr/local.
+Once you have done `make all` to make the compiler, `make install` will
+copy it to the location specified by the `--prefix` argument to configure.
+If `--prefix` was not used the default install location is in `/usr/local`.
 
 
-Congratulations. You have succsessfully installed Open64. Have fun.
+Congratulations. You have successfully installed Open64. Have fun.
 
 Your Open64 Team
