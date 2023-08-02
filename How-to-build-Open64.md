@@ -157,8 +157,8 @@ On some Ubuntu distributions, you need to change the symbol link '/bin/sh'
 to '/bin/bash' to make the scripts work.
 If you met the following error:
 ```
-  ##./table INTERNAL ERROR: Unexpected line: Abort
-  ##sh: line 1: 27052 Segmentation fault      ./table <OPTIONS.P
+##./table INTERNAL ERROR: Unexpected line: Abort
+##sh: line 1: 27052 Segmentation fault      ./table <OPTIONS.P
 ```
 You need to make sure the awk is linked to `mawk` on your Ubuntu machine
 
