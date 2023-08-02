@@ -6,7 +6,7 @@ There are two ways:
 
 * Obtain the Source Code as Archive  
 You can download the source code from github.com. You can download
-different versions from github.com. The master zip file is available
+different versions from github.com. The develop zip file is available
 at:
 
 > [https://github.com/open64-compiler/open64/archive/refs/heads/develop.zip](https://github.com/open64-compiler/open64/archive/refs/heads/develop.zip)
