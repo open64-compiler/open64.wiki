@@ -9,7 +9,7 @@ You can download the source code from github.com. You can download
 different versions from github.com. The master zip file is available
 at:
 
-> https:github.com/open64-compiler/open64/archive/master.zip
+> [https:github.com/open64-compiler/open64/archive/master.zip](https:github.com/open64-compiler/open64/archive/master.zip)
 
 Extract the source code:
 
