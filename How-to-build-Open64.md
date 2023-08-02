@@ -135,7 +135,7 @@ these libraries.
 By default, on x86_64 machines, the compiler will be built in 32 bit
 mode and libraries will be built in 32 and 64 bit modes to support
 compilation in either mode.  You can build 64 bit executables by 
-specifying "--build=x86_64-unknown-linux-gnu" on the configure command.
+specifying `--build=x86_64-unknown-linux-gnu` on the configure command.
 By default, you can run the following configuration.
 
 ```bash
